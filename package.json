@@ -1,0 +1,25 @@
+{
+  "name": "qa-demo-task-manager",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mini application de démonstration des tests logiciels et de la CI/CD",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "test:unit": "node --test test/unit/*.test.js",
+    "test:integration": "node --test test/integration/*.test.js",
+    "test:api": "start-server-and-test start http://127.0.0.1:3000/health api:newman",
+    "api:newman": "newman run postman/task-manager.postman_collection.json --env-var baseUrl=http://127.0.0.1:3000",
+    "test:e2e": "playwright test",
+    "test": "npm run test:unit && npm run test:integration && npm run test:api && npm run test:e2e"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "newman": "^6.2.3",
+    "start-server-and-test": "^3.0.13",
+    "supertest": "^7.3.2"
+  }
+}

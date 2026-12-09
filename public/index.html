@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mes tâches — Démo QA</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="card">
+      <p class="eyebrow">Mini projet de démonstration QA</p>
+      <h1>Mes tâches</h1>
+      <p class="intro">Ajoutez une tâche et vérifiez le parcours complet, de l’interface à l’API.</p>
+      <form id="task-form">
+        <label for="task-title">Nouvelle tâche</label>
+        <div class="form-row">
+          <input id="task-title" name="title" placeholder="Ex. Écrire les scénarios de test" required />
+          <button type="submit">Ajouter</button>
+        </div>
+        <p id="message" role="status" aria-live="polite"></p>
+      </form>
+      <h2>Liste</h2>
+      <ul id="task-list" aria-label="Liste des tâches"></ul>
+    </main>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

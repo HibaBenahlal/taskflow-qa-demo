@@ -1,0 +1,44 @@
+{
+  "info": {
+    "name": "Task Manager API — Démo QA",
+    "description": "Scénarios API positifs et négatifs exécutables avec Postman ou Newman.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [{ "key": "baseUrl", "value": "http://127.0.0.1:3000" }],
+  "item": [
+    {
+      "name": "Santé de l’application",
+      "request": { "method": "GET", "url": "{{baseUrl}}/health" },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Réponse HTTP 200', function () { pm.response.to.have.status(200); });",
+        "pm.test('Statut ok', function () { pm.expect(pm.response.json().status).to.eql('ok'); });"
+      ] } }]
+    },
+    {
+      "name": "Créer une tâche valide",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"title\":\"Scénario créé par Postman\"}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/api/tasks"
+      },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Réponse HTTP 201', function () { pm.response.to.have.status(201); });",
+        "pm.test('La tâche créée a un identifiant et un titre', function () { var task = pm.response.json(); pm.expect(task.id).to.be.a('number'); pm.expect(task.title).to.eql('Scénario créé par Postman'); pm.expect(task.completed).to.eql(false); });"
+      ] } }]
+    },
+    {
+      "name": "Refuser une tâche sans titre",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"title\":\"   \"}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/api/tasks"
+      },
+      "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+        "pm.test('Réponse HTTP 400', function () { pm.response.to.have.status(400); });",
+        "pm.test('Message de validation présent', function () { pm.expect(pm.response.json().error).to.eql('Le titre est obligatoire.'); });"
+      ] } }]
+    }
+  ]
+}
